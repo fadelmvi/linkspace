@@ -120,7 +120,7 @@
         align-items: center;
         gap: 2px;
         margin: auto auto 0;
-        padding: 24px 24px 18px;
+        padding: 24px 24px calc(30px + env(safe-area-inset-bottom));
         color: #72786e;
         font-size: 11px;
         letter-spacing: .08em;
@@ -134,7 +134,7 @@
 
       /* On tall screens the cover grows to fill the first page instead of leaving a gap. */
       .page-intro .cover { flex: 1 0 auto; }
-      .page-intro .content { padding-bottom: 28px; }
+      .page-intro .content { padding-bottom: 48px; }
       .page-projects { justify-content: center; padding: 44px 0 20px; }
       .page-projects .content { margin-top: 0; }
       .section-head { margin: 0 0 18px; text-align: center; }

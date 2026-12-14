@@ -19,14 +19,29 @@
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
       * { box-sizing: border-box; }
-      html { min-height: 100%; background: var(--page); scroll-behavior: smooth; scroll-snap-type: y mandatory; }
-      body { margin: 0; min-height: 100vh; background: var(--page); color: var(--text); -webkit-font-smoothing: antialiased; }
+      /* The visible screen height; dvh follows mobile browser toolbars, vh is the fallback. */
+      :root { --screen: 100vh; }
+      @supports (height: 100dvh) { :root { --screen: 100dvh; } }
+      /* Body is the scroll container, so mobile toolbars stay put and pages keep a stable height while snapping. */
+      html { height: 100%; overflow: hidden; background: var(--page); }
+      body {
+        height: var(--screen);
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: none;
+        scroll-behavior: smooth;
+        scroll-snap-type: y mandatory;
+        background: var(--page);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
       a { color: inherit; }
       a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 
-      .profile { width: min(calc(100% - 24px), var(--width)); min-height: 100vh; margin: 0 auto; }
+      .profile { width: min(calc(100% - 24px), var(--width)); margin: 0 auto; }
       /* Each page fills the screen; one swipe moves exactly one page. */
-      .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
+      .page { display: flex; flex-direction: column; min-height: var(--screen); scroll-snap-align: start; scroll-snap-stop: always; }
       .cover {
         position: relative;
         z-index: 0;
@@ -120,8 +135,7 @@
         align-items: center;
         gap: 2px;
         margin: auto auto 0;
-        padding: 24px 24px calc(clamp(36px, 7vh, 72px) + env(safe-area-inset-bottom));
-        padding-bottom: calc(clamp(36px, 7svh, 72px) + env(safe-area-inset-bottom));
+        padding: 24px 24px calc(clamp(44px, var(--screen) * .09, 88px) + env(safe-area-inset-bottom));
         color: #72786e;
         font-size: 11px;
         letter-spacing: .08em;
@@ -136,7 +150,7 @@
       /* On tall screens the cover grows to fill the first page instead of leaving a gap. */
       .page-intro .cover { flex: 1 0 auto; }
       /* Spacing scales with screen height so the bottom stays clear of browser toolbars. */
-      .page-intro .content { padding-bottom: clamp(32px, 6vh, 64px); padding-bottom: clamp(32px, 6svh, 64px); }
+      .page-intro .content { padding-bottom: clamp(28px, var(--screen) * .05, 56px); }
       .page-projects { justify-content: center; padding: 44px 0 20px; }
       .page-projects .content { margin-top: 0; }
       .section-head { margin: 0 0 18px; text-align: center; }
@@ -170,10 +184,6 @@
       .footer { padding: 34px 0 0; text-align: center; color: #72786e; font-size: 10px; letter-spacing: .04em; }
       .footer a { color: #767676; text-decoration: none; }
 
-      @media (min-width: 700px) {
-        body { padding: 0; }
-        .profile { min-height: 100vh; }
-      }
       @media (max-width: 699px) {
         .profile { width: 100%; }
         .cover { width: 100%; }

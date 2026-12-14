@@ -1,11 +1,13 @@
-# Profil pribadi Fadel
+# Fadel's personal profile
 
-Halaman statis satu kolom dengan tampilan gelap yang terinspirasi dari profil Dott.bio. Tidak perlu framework atau proses build; buka `index.html` di browser untuk melihatnya.
+A static, single-column page with a dark look inspired by Dott.bio profiles. It needs no framework or build step: open `index.html` in a browser to view it.
 
-## Personalisasi
+Live at https://fadelmvi.github.io/linkspace/ (GitHub Pages, deployed from `main`).
 
-- Ubah nama dan deskripsi pendek di bagian `<header class="cover">` pada `index.html`.
-- Ganti tautan LinkedIn, GitHub, Instagram, portofolio, dan artikel dengan tautan yang ingin kamu tampilkan.
-- Halaman terbagi dua layar (`<section class="page">`) yang berpindah per halaman saat di-scroll. Project ada di layar kedua sebagai `.project-card`; ikonnya disimpan di folder `projects/`.
-- Foto sampul dari `IMG_1990.HEIC` sudah disiapkan sebagai `cover-photo.jpg`, dalam ukuran web dan tanpa metadata lokasi. Untuk menggantinya, simpan foto lain di folder yang sama, lalu ubah `src="cover-photo.jpg"` di `index.html`.
-- Warna latar, kartu, dan teks bisa disesuaikan di bagian `:root` pada awal CSS.
+## Customizing
+
+- Change the name and short tagline in `<header class="cover">` in `index.html`.
+- Replace the LinkedIn, GitHub, Instagram, and portfolio links with the ones you want to show.
+- The page is split into two screens (`<section class="page">`) that snap one page at a time when you scroll. Projects live on the second screen as `.project-card` elements, and their icons are stored in the `projects/` folder.
+- The cover photo was prepared from `IMG_1990.HEIC` as `cover-photo.jpg`, resized for the web with location metadata removed. To replace it, save another photo in the same folder and change `src="cover-photo.jpg"` in `index.html`.
+- Background, card, and text colors can be adjusted in the `:root` block at the top of the CSS.

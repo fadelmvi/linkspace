@@ -159,30 +159,60 @@
       .section-head { margin: 0 0 18px; text-align: center; }
       .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
       h2 { margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.04em; font-weight: 720; }
-      .projects { display: grid; gap: 10px; margin-bottom: 10px; }
-      .project-card {
+      /* Segmented tabs that pick a panel; swiping the track sideways moves the active tab too. */
+      .project-tabs { display: flex; gap: 4px; width: max-content; margin: 0 auto 12px; padding: 4px; border: 1px solid rgba(255,255,255,.06); border-radius: 999px; background: var(--card); }
+      .project-tab {
+        padding: 7px 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .18s ease, color .18s ease;
+      }
+      .project-tab:hover { color: var(--text); }
+      .project-tab[aria-selected="true"] { background: var(--accent); color: #0d1208; }
+      .project-tab:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+      .project-count { margin-left: 4px; opacity: .6; }
+      .project-track {
         display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        gap: 16px;
+        align-items: start;
+        /* Padding leaves room for card hover lift, which the scroll container would clip. */
+        margin: -4px 0 6px;
+        padding: 4px 0 8px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .project-track::-webkit-scrollbar { display: none; }
+      .projects { display: grid; gap: 8px; scroll-snap-align: start; scroll-snap-stop: always; }
+      .project-card {
+        display: flex;
+        align-items: center;
         gap: 12px;
-        padding: 14px;
+        padding: 12px 14px 12px 12px;
         border: 1px solid rgba(255,255,255,.055);
-        border-radius: 18px;
+        border-radius: 16px;
         background: linear-gradient(135deg, rgba(255,255,255,.035), transparent 65%), var(--card);
         text-decoration: none;
-        box-shadow: 0 8px 24px rgba(0,0,0,.12);
         transition: transform .18s ease, background .18s ease, border-color .18s ease;
       }
       .project-card:hover { transform: translateY(-2px); border-color: rgba(212,242,138,.24); background: linear-gradient(135deg, rgba(212,242,138,.07), transparent 66%), var(--card-hover); }
-      .project-head { display: flex; align-items: center; gap: 12px; }
-      .project-icon { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 11px; background: #1c201c; }
-      .project-name { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 680; letter-spacing: -.02em; }
-      .project-kind { display: block; color: var(--muted); font-size: 12px; }
-      .project-description { margin: 0; color: #c9cbc6; font-size: 13px; line-height: 1.5; }
-      .project-foot { display: flex; align-items: center; gap: 6px; }
-      .tag { padding: 4px 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; color: var(--muted); font-size: 11px; white-space: nowrap; }
-      .project-cta { margin-left: auto; color: #c9cbc6; font-size: 12px; font-weight: 600; white-space: nowrap; transition: color .18s ease; }
-      .project-cta span { display: inline-block; transition: transform .18s ease; }
-      .project-card:hover .project-cta { color: var(--accent); }
-      .project-card:hover .project-cta span { transform: translate(2px, -2px); }
+      .project-card:focus-visible { outline-offset: -2px; }
+      .project-icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 10px; background: #1c201c; }
+      .project-text { flex: 1; min-width: 0; }
+      .project-name { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 680; letter-spacing: -.02em; }
+      .project-description { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+      .project-arrow { flex: 0 0 auto; color: var(--muted); font-size: 15px; transition: color .18s ease, transform .18s ease; }
+      .project-card:hover .project-arrow { color: var(--accent); transform: translate(2px, -2px); }
 
       .footer { padding: 34px 0 0; text-align: center; color: #72786e; font-size: 10px; letter-spacing: .04em; }
       .footer a { color: #767676; text-decoration: none; }
@@ -196,7 +226,6 @@
         .profile { width: 100%; }
         .content { padding-right: 20px; padding-left: 20px; }
         .identity { right: 20px; left: 20px; }
-        .tag:nth-child(2) { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
@@ -252,37 +281,62 @@
         <div class="content">
           <div class="section-head">
             <p class="eyebrow">Projects</p>
-            <h2 id="projects-title">Chrome extensions I built.</h2>
+            <h2 id="projects-title">Things I built.</h2>
           </div>
 
-          <div class="projects">
-            <a class="project-card" href="https://chromewebstore.google.com/detail/gkiploadmokggnnpenpkjakjbhkdkela?utm_source=item-share-cb" target="_blank" rel="noreferrer">
-              <span class="project-head">
-                <img class="project-icon" src="projects/obsidian-notes.png" alt="" width="44" height="44" />
-                <span><span class="project-name">Obsidian Notes</span><span class="project-kind">Chrome extension</span></span>
-              </span>
-              <span class="project-description">Browse and edit your Obsidian vault in Chrome’s side panel, without leaving the tab you’re on.</span>
-              <span class="project-foot">
-                <span class="tag">Side panel</span><span class="tag">Markdown</span>
-                <span class="project-cta">Chrome Web Store <span aria-hidden="true">↗</span></span>
-              </span>
-            </a>
-            <a class="project-card" href="https://chromewebstore.google.com/detail/inline-translate/mpbbjfhcajemdbhmccjbdgchemiaidgo" target="_blank" rel="noreferrer">
-              <span class="project-head">
-                <img class="project-icon" src="projects/inline-translate.png" alt="" width="44" height="44" />
-                <span><span class="project-name">Inline Translate</span><span class="project-kind">Chrome extension</span></span>
-              </span>
-              <span class="project-description">Select text and it switches between English and Indonesian in place. Offline, on your device.</span>
-              <span class="project-foot">
-                <span class="tag">EN ↔ ID</span><span class="tag">On-device</span>
-                <span class="project-cta">Chrome Web Store <span aria-hidden="true">↗</span></span>
-              </span>
-            </a>
+          <div class="project-tabs" role="tablist" aria-label="Project type">
+            <button class="project-tab" type="button" role="tab" id="tab-chrome" aria-controls="panel-chrome" aria-selected="true">Chrome extensions<span class="project-count">2</span></button>
+            <button class="project-tab" type="button" role="tab" id="tab-github" aria-controls="panel-github" aria-selected="false" tabindex="-1">GitHub<span class="project-count">1</span></button>
+          </div>
+
+          <div class="project-track">
+            <div class="projects" role="tabpanel" id="panel-chrome" aria-labelledby="tab-chrome">
+              <a class="project-card" href="https://chromewebstore.google.com/detail/gkiploadmokggnnpenpkjakjbhkdkela?utm_source=item-share-cb" target="_blank" rel="noreferrer">
+                <img class="project-icon" src="projects/obsidian-notes.png" alt="" width="40" height="40" />
+                <span class="project-text"><span class="project-name">Obsidian Notes</span><span class="project-description">Browse and edit your Obsidian vault in Chrome’s side panel.</span></span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project-card" href="https://chromewebstore.google.com/detail/inline-translate/mpbbjfhcajemdbhmccjbdgchemiaidgo" target="_blank" rel="noreferrer">
+                <img class="project-icon" src="projects/inline-translate.png" alt="" width="40" height="40" />
+                <span class="project-text"><span class="project-name">Inline Translate</span><span class="project-description">Select text to switch it between English and Indonesian, offline.</span></span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="projects" role="tabpanel" id="panel-github" aria-labelledby="tab-github">
+              <a class="project-card" href="https://github.com/fadelmvi/cockpit" target="_blank" rel="noreferrer">
+                <img class="project-icon" src="projects/cockpit.png" alt="" width="40" height="40" />
+                <span class="project-text"><span class="project-name">Cockpit</span><span class="project-description">macOS menu bar monitor for CPU, GPU, RAM, disk and network.</span></span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
           <footer class="footer">A little corner of my internet · © Fadel</footer>
         </div>
       </section>
     </main>
+    <script>
+      // Tabs scroll the track to their panel; swiping the track updates the selected tab.
+      const track = document.querySelector('.project-track');
+      const tabs = [...document.querySelectorAll('.project-tab')];
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+      const select = (index) => tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', i === index);
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => track.scrollTo({ left: panels[i].offsetLeft - track.offsetLeft }));
+        tab.addEventListener('keydown', (event) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+          if (!step) return;
+          const next = (i + step + tabs.length) % tabs.length;
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      });
+      track.addEventListener('scroll', () => {
+        select(Math.round(track.scrollLeft / (track.scrollWidth - track.clientWidth || 1) * (panels.length - 1)));
+      }, { passive: true });
+    </script>
   </body>
 </html>
